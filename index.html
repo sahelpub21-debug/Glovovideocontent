@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ness Glovo — Strategic Comms Case Study</title>
+  <meta name="description" content="Strategic communications, content strategy, and production management case study for Glovo Morocco." />
+  <style>
+    /* ===== Brand Palette (Glovo) ===== */
+    :root {
+      --glovo-yellow: #ffd300; /* primary */
+      --glovo-green:  #00a859; /* secondary */
+      --glovo-dark:   #0f2e2a; /* deep green/teal for contrast */
+      --glovo-ink:    #1a1a1a;
+      --glovo-sand:   #fff6bf; /* light yellow bg */
+      --glovo-mint:   #e9f7ef; /* light green bg */
+      --card: #ffffff;
+      --text: #0b0c0c;
+      --muted: #5b616e;
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
+      --radius: 16px;
+    }
+
+    /* ===== Global ===== */
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, var(--glovo-sand), transparent 60%),
+        radial-gradient(1200px 600px at 110% 10%, #d9f8e8, transparent 50%),
+        #fff;
+    }
+    a { color: var(--glovo-green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+
+    /* ===== Header / Hero ===== */
+    header {
+      background: linear-gradient(135deg, var(--glovo-yellow), #ffe560 40%, #fff);
+      padding: 56px 0 24px;
+      border-bottom: 4px solid var(--glovo-green);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero {
+      display: grid; gap: 20px; align-items: center;
+      grid-template-columns: 1.1fr .9fr;
+    }
+    @media (max-width: 880px){ .hero { grid-template-columns: 1fr; } }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.1;
+      color: var(--glovo-dark);
+      letter-spacing: -0.5px;
+    }
+    .tagline { color: #243; margin-top: 10px; font-size: clamp(15px, 2.2vw, 18px); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .badge {
+      background: var(--card);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 999px; padding: 6px 12px; font-size: 13px; color: #183d2f;
+      box-shadow: var(--shadow);
+    }
+    .hero-art {
+      background: var(--card); border: 2px dashed rgba(0,0,0,.12);
+      border-radius: var(--radius); min-height: 220px; padding: 14px;
+      display: grid; place-items: center; text-align: center; color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== Section utility ===== */
+    section { padding: 34px 0; }
+    .grid { display: grid; gap: 18px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    @media (max-width: 880px){ .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    h2 { font-size: clamp(22px, 3.5vw, 28px); margin: 0 0 12px; color: var(--glovo-dark); }
+    h3 { font-size: 18px; margin: 0 0 8px; color: #143d33; }
+    p { margin: 8px 0; color: #243; }
+    ul { margin: 6px 0 0 20px; }
+
+    /* ===== KPI board ===== */
+    .kpis { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0,1fr)); }
+    @media (max-width: 880px){ .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    .kpi { background: var(--glovo-mint); border: 1px solid rgba(0,0,0,.06); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); }
+    .kpi h4 { margin: 2px 0 6px; font-size: 13px; color: #2a5; letter-spacing: .2px; text-transform: uppercase; }
+    .kpi .value { font-size: clamp(20px, 4vw, 28px); font-weight: 800; color: #0f2e2a; }
+    .kpi.note { background: #fff9db; }
+
+    /* ===== Video gallery ===== */
+    .video-grid { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0,1fr)); }
+    @media (max-width: 1024px){ .video-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 640px){ .video-grid { grid-template-columns: 1fr; } }
+
+    .video-card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,0,0,.06); box-shadow: var(--shadow); display: grid; grid-template-rows: auto 1fr; }
+    .thumb { position: relative; padding-top: 56.25%; background: #f0f0f0; }
+    .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .video-meta { padding: 12px 14px; }
+    .video-meta .label { font-size: 12px; color: #0b3; background: #e7fbef; border: 1px solid #b7f3cd; padding: 4px 8px; border-radius: 999px; display: inline-block; }
+    .video-meta h4 { margin: 8px 0 2px; font-size: 16px; color: #173; }
+    .video-meta p { margin: 0; font-size: 13px; color: var(--muted); }
+    .play-btn {
+      cursor: pointer; position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(transparent, rgba(0,0,0,.25));
+    }
+    .play-btn span { background: var(--glovo-green); color: #fff; padding: 10px 14px; border-radius: 999px; font-weight: 700; box-shadow: 0 8px 20px rgba(0,168,89,.35); }
+
+    /* ===== Modal player ===== */
+    .modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.5); padding: 20px; z-index: 50; }
+    .modal.open { display: flex; }
+    .modal-inner { width: min(960px, 96vw); background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,.45); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--glovo-dark); color: #fff; }
+    .close { cursor: pointer; font-weight: 700; background: #fff; color: #0c372f; border-radius: 999px; padding: 6px 10px; }
+    .modal-body { position: relative; padding-top: 56.25%; }
+    .modal-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* ===== Footer / CTA ===== */
+    footer { padding: 32px 0 56px; }
+    .cta { background: linear-gradient(120deg, var(--glovo-green), #03c27a); color: #fff; border-radius: var(--radius); padding: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow); }
+    .cta a { background: #fff; color: #064e3b; padding: 10px 14px; border-radius: 999px; font-weight: 700; }
+    .tiny { color: #4b5563; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container hero">
+      <div>
+        <h1>Ness Glovo — Humans of Glovo</h1>
+        <p class="tagline">Strategic Communications • Content Strategy • Production Management</p>
+        <div class="badges">
+          <span class="badge">CSR & Risk Mitigation</span>
+          <span class="badge">Human‑centric storytelling</span>
+          <span class="badge">Facebook native video series</span>
+          <span class="badge">FR/AR subtitles</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Moodboard placeholder">
+        <div>
+          <strong>Hero visuel / Moodboard</strong>
+          <p>Place an image here (e.g., collage of episode stills).</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI strip -->
+    <section>
+      <div class="kpis">
+        <div class="kpi"><h4>Reach (Organic)</h4><div class="value">1.3M</div></div>
+        <div class="kpi"><h4>Engagements</h4><div class="value">13.5K</div></div>
+        <div class="kpi"><h4>Views</h4><div class="value">13K+</div></div>
+        <div class="kpi note"><h4>Sentiment</h4><div class="value">Engaging & Positive</div></div>
+      </div>
+    </section>
+
+    <!-- Context & Objectives -->
+    <section class="grid grid-2">
+      <article class="card">
+        <h2>Brief Background</h2>
+        <p>Amid diplomatic tensions that risked spillover into consumer boycotts, Glovo needed stronger local roots in Morocco. The goal was to humanize the brand, show responsible practices (road safety, fair delivery, HR), and highlight the Moroccan team behind operations and growth.</p>
+      </article>
+      <article class="card">
+        <h2>Objectives</h2>
+        <ul>
+          <li>Strengthen local affinity and trust through authentic human stories.</li>
+          <li>Support CSR pillars (safety, ethics) with visible action and proof.</li>
+          <li>Boost brand engagement via episodic native video on Facebook.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Strategy & Idea -->
+    <section class="grid grid-3">
+      <article class="card">
+        <h2>Strategic Comms</h2>
+        <p>Position Glovo as a committed local employer and ecosystem partner. Move the narrative from <em>foreign app</em> to <em>Moroccan team + community impact</em>.</p>
+        <ul>
+          <li>Message architecture aligned to CSR & operations</li>
+          <li>Press & social proof synchronized</li>
+          <li>Community‑first tone; FR/AR language depth</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Content Strategy</h2>
+        <p><strong>Humans of Glovo</strong> — a serial format revealing the people behind deliveries: goals, studies, passions, and safety culture.</p>
+        <ul>
+          <li>5‑part arc: Teaser + 4 themed episodes</li>
+          <li>Native, short‑form, subtitle‑ready (FR/AR)</li>
+          <li>Clear hooks & visual identity (Glovo palette)</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Production Management</h2>
+        <ul>
+          <li>End‑to‑end: casting, scripting, permits, shoot plan</li>
+          <li>On‑set direction & logistics across Casablanca</li>
+          <li>Post: edit, motion GFX, subtitles, QA & delivery</li>
+          <li>Activation: scheduling, comments care, boosting levers</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Video gallery -->
+    <section>
+      <h2>Watch the Series</h2>
+      <p class="tiny">⚠️ Remplacez les <em>data-yt</em> par vos liens YouTube/Vimeo/Facebook. Cliquer sur une vignette ouvre le lecteur.</p>
+      <div class="video-grid" id="videos">
+        <!-- Card 1 -->
+        <article class="video-card" data-title="Teaser — Best Of" data-yt="https://www.youtube.com/embed/VIDEO_ID_1?rel=0">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1200&auto=format&fit=crop" alt="Teaser Best Of thumbnail" />
+            <div class="play-btn"><span>Lire</span></div>
+          </div>
+          <div class="video-meta">
+            <span class="label">Teaser</span>
+            <h4>Best‑Of</h4>
+            <p>Moments clés pour lancer la série.</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="video-card" data-title="Who are the Glovers?" data-yt="https://www.youtube.com/embed/VIDEO_ID_2?rel=0">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1520975930463-1ca9659a6233?q=80&w=1200&auto=format&fit=crop" alt="Who are the Glovers thumbnail" />
+            <div class="play-btn"><span>Lire</span></div>
+          </div>
+          <div class="video-meta">
+            <span class="label">Episode 1</span>
+            <h4>Who are the Glovers?</h4>
+            <p>Portraits & parcours des livreurs.</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="video-card" data-title="Dishes of Glovers" data-yt="https://www.youtube.com/embed/VIDEO_ID_3?rel=0">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop" alt="Dishes of Glovers thumbnail" />
+            <div class="play-btn"><span>Lire</span></div>
+          </div>
+          <div class="video-meta">
+            <span class="label">Episode 2</span>
+            <h4>Dishes of Glovers</h4>
+            <p>Leurs plats et adresses préférés.</p>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="video-card" data-title="Road Safety" data-yt="https://www.youtube.com/embed/VIDEO_ID_4?rel=0">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?q=80&w=1200&auto=format&fit=crop" alt="Road Safety thumbnail" />
+            <div class="play-btn"><span>Lire</span></div>
+          </div>
+          <div class="video-meta">
+            <span class="label">Episode 3</span>
+            <h4>Road Safety</h4>
+            <p>La sécurité routière au cœur des pratiques.</p>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="video-card" data-title="Passions of Glovers" data-yt="https://www.youtube.com/embed/VIDEO_ID_5?rel=0">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop" alt="Passions of Glovers thumbnail" />
+            <div class="play-btn"><span>Lire</span></div>
+          </div>
+          <div class="video-meta">
+            <span class="label">Episode 4</span>
+            <h4>Passions of Glovers</h4>
+            <p>Hobbies & ambitions au‑delà du travail.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Outcomes & my role -->
+    <section class="grid grid-2">
+      <article class="card">
+        <h2>Outcomes</h2>
+        <ul>
+          <li>1.3M organic reach with sustained positive comments & shares.</li>
+          <li>13.5K engagements on episodic content.</li>
+          <li>Consistent brand lift on safety & respect narratives.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>My Role</h2>
+        <ul>
+          <li>Strategic comms planning & message architecture</li>
+          <li>Editorial direction & scripting</li>
+          <li>Production management (pre‑prod → post‑prod)</li>
+          <li>Publishing calendar & community response playbook</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <!-- CTA -->
+  <footer>
+    <div class="container cta">
+      <strong>Want a human‑centric, proof‑driven series for your brand?</strong>
+      <a href="#contact">Book a quick call</a>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="playerModal" role="dialog" aria-modal="true" aria-label="Video player">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div id="playerTitle">Lecture</div>
+        <button class="close" id="closeModal" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body">
+        <iframe id="ytFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Video"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Open modal with the video URL stored in data-yt
+    const modal = document.getElementById('playerModal');
+    const frame = document.getElementById('ytFrame');
+    const title = document.getElementById('playerTitle');
+    const closeBtn = document.getElementById('closeModal');
+
+    document.getElementById('videos').addEventListener('click', (e) => {
+      const card = e.target.closest('.video-card');
+      if (!card) return;
+      const url = card.getAttribute('data-yt');
+      const t = card.getAttribute('data-title') || 'Lecture';
+      if (url) {
+        title.textContent = t;
+        frame.src = url;
+        modal.classList.add('open');
+      }
+    });
+
+    const closeModal = () => {
+      modal.classList.remove('open');
+      frame.src = '';
+    };
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
